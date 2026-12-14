@@ -64,7 +64,11 @@ def build_matrix(event_name, event, ref, paths=()):
     tagged = ref.startswith("refs/tags/")
     manual = event_name == "workflow_dispatch"
     inputs = event.get("inputs", {})
+    # LD-ACEMusic builds only the platforms named in DESKTOP_PLATFORMS (default: all).
+    only = {name for name in os.environ.get("DESKTOP_PLATFORMS", "").split(",") if name}
     for platform, (runner, target, default_bundle, all_bundles, installer) in PLATFORMS.items():
+        if only and platform not in only:
+            continue
         if manual:
             if inputs.get("platform", "linux") not in {"all", platform}:
                 continue

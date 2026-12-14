@@ -66,6 +66,9 @@ jobs:
       - name: Check change classification
         run: python3 -m unittest discover -s src/tests -t src -p "test_desktop_ci.py"
       - id: plan
+        env:
+          # LD-ACEMusic ships Windows only; the other runners would use the private repository's minutes.
+          DESKTOP_PLATFORMS: windows
         run: python3 src/tools/plan_desktop_ci.py
 
   build:
@@ -304,14 +307,8 @@ jobs:
   # their checksums, the two install scripts and the desktop installers.
   # A release created with GITHUB_TOKEN does not trigger another workflow.
   # Build both sets of tag artifacts here so the installer sees one complete release.
-  cpp-packages:
-    if: startsWith(github.ref, 'refs/tags/v')
-    permissions:
-      contents: write
-    uses: ./.github/workflows/cpp.yml
-
   release:
-    needs: [lock, build, cpp-packages]
+    needs: [lock, build]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
