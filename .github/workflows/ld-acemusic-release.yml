@@ -1,0 +1,51 @@
+name: Publish LD-ACEMusic release
+
+# Version tags cannot be pushed from where this app is maintained, so a finished
+# "Desktop and CLI packages" run on main is published here instead.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of a successful 'Desktop and CLI packages' run on main"
+        required: true
+      tag:
+        description: "Release tag matching tauri.conf.json, e.g. v0.1.2"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the app version
+        run: |
+          version=$(python3 -c "import json;print(json.load(open('src/desktop/src-tauri/tauri.conf.json'))['version'])")
+          test "${{ inputs.tag }}" = "v$version" || { echo "Tag ${{ inputs.tag }} does not match $version"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*windows*
+          path: packages
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Write the desktop update manifest
+        run: python3 src/tools/write_update_manifest.py --packages packages --tag "${{ inputs.tag }}" --repository "$GITHUB_REPOSITORY"
+      - name: Add the installer under a name without the version
+        run: |
+          shopt -s nullglob
+          for file in packages/*_x64-setup.exe; do cp "$file" packages/LD-ACEMusic-Windows-x64-setup.exe; done
+          ls -l packages
+          test -f packages/LD-ACEMusic-Windows-x64-setup.exe
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mapfile -t files < <(find packages -maxdepth 1 -type f)
+          gh release create "$TAG" "${files[@]}" --latest --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "LD-ACEMusic $TAG" \
+            --notes "Bộ cài LD-ACEMusic cho Windows x64 (chưa ký số). Dựa trên ACE Music V1 Flash (Apache-2.0), https://acemusic.ai."
