@@ -1,3 +1,17 @@
+# LD-ACEMusic
+
+LD-ACEMusic là app tạo nhạc chạy hoàn toàn trên máy tính của bạn, dựa trên mã nguồn mở [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) của nhóm [ACE Music](https://acemusic.ai) (Apache License 2.0). Model và mọi bài hát đều nằm trên máy; app không cần tài khoản và không gửi bài hát hay thông tin cá nhân của bạn đi đâu.
+
+- **Tải bộ cài Windows:** [LD-ACEMusic-Windows-x64-setup.exe](https://github.com/duanlvvv/LD-ACEMusic/releases/latest/download/LD-ACEMusic-Windows-x64-setup.exe). App tự cập nhật từ [Releases](https://github.com/duanlvvv/LD-ACEMusic/releases).
+- **Máy cần:** GPU NVIDIA từ 8 GB (máy 8 GB chạy chế độ theo bước), khoảng 13 GB ổ đĩa cho model. Nên tắt game khi tạo nhạc.
+- **Khác bản gốc:** tên và logo LD-ACEMusic, giao diện tiếng Việt, cập nhật từ repo này. Phần chạy model giữ nguyên.
+
+**Giấy phép.** Mã nguồn: [Apache License 2.0](LICENSE), giữ nguyên ghi công của ACE Music. Trọng số model: [ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE): app phải hiện "ACE Music" kèm link acemusic.ai, không dùng để giả giọng ca sĩ thật, và có giới hạn khi dùng thương mại.
+
+---
+
+*README gốc của ACE Music V1 Flash:*
+
 <p align="center"><img src="docs/images/flash-logo.jpg" alt="ACE Music v1 Flash" width="160"></p>
 <h1 align="center">ACE Music V1 Flash</h1>
 <h3 align="center">Loop Is All You Need for SOTA Music Generation</h3>

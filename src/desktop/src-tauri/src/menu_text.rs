@@ -94,7 +94,7 @@ mod tests {
             "update_available",
             &[("version", "0.2.0"), ("current", "0.1.0")],
         );
-        assert!(text.starts_with("ACE Music 0.2.0 is available; this is 0.1.0."));
+        assert!(text.starts_with("LD-ACEMusic 0.2.0 is available; this is 0.1.0."));
     }
 
     #[test]

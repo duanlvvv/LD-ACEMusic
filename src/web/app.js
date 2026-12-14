@@ -313,7 +313,7 @@ function store(key, value) { try { localStorage.setItem(key,value); } catch { /*
 // was pressed or "don't ask again" was chosen. A song counts as heard after NUDGE_HEARD seconds
 // of playing; the 1st, 5th and 20th song heard ask for a star. Liking a song asks too, and
 // disliking one points to the hosted model. The counts are kept in this browser.
-const NUDGE_LINKS={star:"https://github.com/ACE-Music/ACE-Music-V1-Flash",online:"https://acemusic.ai/"};
+const NUDGE_LINKS={star:"https://github.com/duanlvvv/LD-ACEMusic",online:"https://acemusic.ai/"};
 const NUDGE_LIMIT=3, NUDGE_SONGS=[1,5,20], NUDGE_GAP=24*3600*1000, NUDGE_SECONDS=15, NUDGE_HEARD=30;
 let nudgeTimer=0, nudgeKind="";
 // Playing time of the song on the player, and the songs already counted on this page.

@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '../../..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
-const locales = ['ar', 'en', 'es', 'fr', 'hi', 'ja', 'ko', 'pt-BR', 'ru', 'zh'];
+const locales = ['ar', 'en', 'es', 'fr', 'hi', 'ja', 'ko', 'pt-BR', 'ru', 'vi', 'zh'];
 const helper = read('src/desktop/launcher/locale.js');
 
 function context(saved, languages) {
@@ -52,7 +52,7 @@ test('the system preferences, saved language and text direction agree', () => {
   assert.equal(vm.runInContext('language', web(null, ['de-AT'])), 'en');
 });
 
-test('each surface includes every label and substitution field in all ten languages', () => {
+test('each surface includes every label and substitution field in every language', () => {
   const ctx = web(null, ['en']);
   const page = read('docs/site/index.html');
   vm.runInContext(read('src/desktop/launcher/strings.js') + '\n' +
@@ -68,8 +68,10 @@ test('each surface includes every label and substitution field in all ten langua
     vm.runInContext('TEXT', pageContext),
     JSON.parse(read('src/desktop/src-tauri/src/menu_text.json'))
   ];
+  // The project website (docs/site) is upstream's page and is not translated into Vietnamese.
+  const site = objects[2];
   for (const catalog of objects) {
-    assert.deepEqual(Object.keys(catalog).sort(), locales);
+    assert.deepEqual(Object.keys(catalog).sort(), catalog === site ? locales.filter(code => code !== 'vi') : locales);
     for (const [locale, copy] of Object.entries(catalog)) checkCatalog(catalog.en, copy, locale);
   }
   const server = vm.runInContext('SERVER_TEXT', ctx);

@@ -340,12 +340,12 @@ jobs:
           shopt -s nullglob
           cd packages
           copy() { for file in $1; do cp "$file" "$2"; done; }
-          copy '*_aarch64.dmg' ACE-Music-macOS-arm64.dmg
-          copy '*_x64-setup.exe' ACE-Music-Windows-x64-setup.exe
-          copy '*_x64_en-US.msi' ACE-Music-Windows-x64.msi
-          copy '*_amd64.AppImage' ACE-Music-Linux-x86_64.AppImage
-          copy '*_amd64.deb' ACE-Music-Linux-x86_64.deb
-          copy '*.x86_64.rpm' ACE-Music-Linux-x86_64.rpm
+          copy '*_aarch64.dmg' LD-ACEMusic-macOS-arm64.dmg
+          copy '*_x64-setup.exe' LD-ACEMusic-Windows-x64-setup.exe
+          copy '*_x64_en-US.msi' LD-ACEMusic-Windows-x64.msi
+          copy '*_amd64.AppImage' LD-ACEMusic-Linux-x86_64.AppImage
+          copy '*_amd64.deb' LD-ACEMusic-Linux-x86_64.deb
+          copy '*.x86_64.rpm' LD-ACEMusic-Linux-x86_64.rpm
           ls -l
       - name: Publish the release
         env:

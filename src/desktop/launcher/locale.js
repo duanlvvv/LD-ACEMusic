@@ -9,7 +9,8 @@ const LANGUAGE_NAMES = {
   "pt-BR": "Português (Brasil)",
   "ru": "Русский",
   "ar": "العربية",
-  "hi": "हिन्दी"
+  "hi": "हिन्दी",
+  "vi": "Tiếng Việt"
 };
 
 // Resolve a saved choice first, then the browser's ranked language preferences.
