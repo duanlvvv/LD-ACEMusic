@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ACE Music",
+  "version": "0.1.2",
+  "identifier": "ai.acemusic.desktop",
+  "build": {
+    "frontendDist": "../launcher"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:",
+      "capabilities": [
+        {
+          "identifier": "launcher",
+          "description": "Only the bundled setup page can control installation. The served music page has no native IPC permissions.",
+          "windows": ["main"],
+          "permissions": ["core:default"]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": ["binaries/acemusic"],
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller" },
+      "nsis": { "installMode": "currentUser" }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI0QURFQzMwMkYzQkRBN0UKUldSKzJqc3ZNT3l0SkRIbXVWZkdJZEJhVmpVRUUxQllQek5lNUMrNGduam9xbjBleHVqYlREaDIK",
+      "endpoints": ["https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}
