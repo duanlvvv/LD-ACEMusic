@@ -532,6 +532,10 @@ body.score-expanded { overflow:hidden }
 .cover-card p { color:var(--dim); font-size:13px; line-height:1.55 }
 .cover-card a { color:var(--text) }
 .cover-card .close { position:absolute; top:16px; right:14px }
+#cover-auto { display:grid; gap:8px }
+#cover-auto .hint { overflow-wrap:anywhere }
+#cover-auto .hint:empty { display:none }
+#cover-manual .steps { margin-top:12px }
 .steps { margin:0; padding-left:20px; display:grid; gap:12px; font-size:13px; color:var(--text); min-width:0 }
 .steps li { min-width:0; overflow-wrap:anywhere }
 .steps li::marker { color:var(--dim) }

@@ -146,6 +146,7 @@ function applyLanguage() {
     showHardware();
     showPlan();
     showModels();
+    showExtras();
     if (!downloading) showOffer();
   }
   if (!$('page-launch').hidden) {
@@ -369,6 +370,15 @@ async function inspect() {
   askOffer();
 }
 
+// ---- covers and MP4: FFmpeg and SheetSage2 ----
+
+function showExtras() {
+  const { supported, installed } = onboarding.extras;
+  $('extras-card').hidden = !supported && !installed;
+  $('extras-choice').hidden = installed;
+  $('extras-text').textContent = t(installed ? 'extras.installed' : 'extras.text');
+}
+
 // ---- downloading the model files ----
 
 let offer = null;           // what the hub would send for the current choices
@@ -512,6 +522,8 @@ async function showWizard() {
   }
   showHardware();
   showPlan();
+  $('extras').checked = onboarding.extras.supported && onboarding.extras.wanted;
+  showExtras();
   go('computer');
   await inspect();
   // A download started before the page was reopened is followed again.
@@ -543,7 +555,7 @@ $('browse').addEventListener('click', async () => {
   }
 });
 $('begin').addEventListener('click', () =>
-  begin('apply_setup', { models: $('models').value.trim() || null, launch: launchChoices() }));
+  begin('apply_setup', { models: $('models').value.trim() || null, launch: launchChoices(), extras: $('extras').checked }));
 $('retry').addEventListener('click', () => begin('begin_setup'));
 $('change').addEventListener('click', () => showWizard().catch((error) => showError(String(error))));
 

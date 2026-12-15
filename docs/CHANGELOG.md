@@ -6,6 +6,12 @@ Notable changes to ACE Music V1 Flash. Versions follow [Semantic Versioning](htt
 
 <a id="unreleased"></a>
 
+## 0.1.4
+
+- Covers and MP4 files work without installing anything by hand on Windows with an NVIDIA GPU. The setup steps have **Covers and MP4 files**, on by default: after the start the service downloads FFmpeg, Python 3.11, PyTorch and SheetSage2 in the background (about 7 GB, 10 GB on disk) into a folder of its own. It changes neither PATH nor the system, and continues after an interruption. An installation from an earlier version has **Install automatically** in the window that opens when a cover needs SheetSage2; `acemusic sheetsage2 --install` does the same in a terminal.
+- The manual guide no longer asks for a Hugging Face account, because both models are public, and names the PyTorch index that RTX 50 cards need.
+- MP4 files are offered when choosing a song to upload.
+
 ## 0.1.3
 
 - LD-ACEMusic: the page and the desktop app open in Vietnamese until another language is chosen. The links to the original project (online version, GitHub star, Discord, Hugging Face) and its star and online prompts are removed; a small credit to the ACE Music model stays in the top bar's corner.

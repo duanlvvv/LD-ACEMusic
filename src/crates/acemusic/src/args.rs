@@ -286,7 +286,9 @@ pub fn parser() -> Command {
         .subcommand(lyrics(client("edit", "Change song title or uploaded lyrics/description").arg(song(true)))
             .arg(text("title", "Song title")).arg(text("description", "Uploaded song description")))
         .subcommand(client("sheetsage2", "Check or configure SheetSage2")
-            .arg(Arg::new("folder").help("Folder containing SheetSage2/, MERT-v2-FullSong/ and .venv/")))
+            .arg(Arg::new("folder").help("Folder containing SheetSage2/, MERT-v2-FullSong/ and .venv/"))
+            .arg(Arg::new("install").long("install").action(ArgAction::SetTrue).conflicts_with("folder")
+                .help("Install SheetSage2 and FFmpeg automatically (Windows with an NVIDIA GPU)")))
 }
 
 #[cfg(test)]

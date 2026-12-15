@@ -560,7 +560,8 @@ Arguments:
   [folder]  Folder containing SheetSage2/, MERT-v2-FullSong/ and .venv/
 
 Options:
-      --json   Print one JSON result
-  -q, --quiet  Suppress progress on stderr
-  -h, --help   Print help
+      --json     Print one JSON result
+  -q, --quiet    Suppress progress on stderr
+      --install  Install SheetSage2 and FFmpeg automatically (Windows with an NVIDIA GPU)
+  -h, --help     Print help
 ```

@@ -1370,8 +1370,43 @@ function showCover(state) {
 function askInstall(then) {
   afterInstall=then;
   api("/api/cover").then((response)=>response.json()).then(showCover).catch(()=>{});
+  followInstall();
   $("cover-install").showModal();
 }
+// The automatic setup runs in the service, also after this page is closed. While it runs, its
+// step is shown here and under the reference slot; when it ends, the waiting action continues.
+let installTimer=null;
+let installing=false;
+function showInstall(state) {
+  $("cover-auto").hidden=!state.supported;
+  $("cover-manual").open=!state.supported;
+  $("cover-auto-start").disabled=state.running;
+  const step=state.running?t(`cover.setup.step.${state.step||"ffmpeg"}`):"";
+  $("cover-auto-note").textContent=state.running?step+(state.detail?` · ${state.detail}`:"…")
+    :state.error?`${t("cover.setup.failed")} ${state.error}`:"";
+  if(!reference) $("reference-note").textContent=state.running?`${step}…`:"";
+  const finished=installing&&!state.running&&state.installed;
+  installing=state.running;
+  if(finished&&$("cover-install").open) {
+    $("cover-install").close();
+    const then=afterInstall;
+    afterInstall=null;
+    if(then) then();
+  }
+}
+async function followInstall(method) {
+  clearTimeout(installTimer);
+  try {
+    const state=await (method?await api("/api/cover/install",{}):await api("/api/cover/install")).json();
+    showInstall(state);
+    if(state.running) installTimer=setTimeout(followInstall,1500);
+  } catch(e) {
+    $("cover-auto-note").textContent=serverText(e.message);
+    if(installing) installTimer=setTimeout(followInstall,5000);
+  }
+}
+$("cover-auto-start").onclick=()=>followInstall("POST");
+followInstall();
 $("cover-close").onclick=()=>{ afterInstall=null; $("cover-install").close(); };
 $("cover-check").onclick=async()=>{
   const folder=$("cover-folder").value.trim();

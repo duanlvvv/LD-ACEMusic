@@ -121,5 +121,6 @@ latest snapshot of any active pass. Retained prefixes on resume are excluded fro
 | `POST /api/sessions/{id}/score` `{}` | `{"abc", "source", "seconds"}`: the song's own score (`source: "song"`), or SheetSage2's (`"sheetsage2"`, kept with the song). 409 `{"install": true}` when SheetSage2 is not installed |
 | `GET /api/cover` | SheetSage2: `ready`, `folder`, `device`, `error` |
 | `POST /api/cover/setup` `{"folder": DIR}` | Checks a SheetSage2 folder (`SheetSage2/`, `MERT-v2-FullSong/`, `.venv/`) and saves it when it works |
+| `GET`, `POST /api/cover/install` | Follows or starts the automatic SheetSage2 setup: `supported`, `installed`, `running`, `step`, `detail`, `error` |
 
 A cover is `POST /api/sessions` with the score of another song as `score`, and that song's length as `duration`.

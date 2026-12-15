@@ -336,6 +336,10 @@ Give the original's length as `duration`, and its lyrics as `lyrics` to keep the
 
 `GET /api/cover` says whether SheetSage2 is set up: `ready`, `folder`, `device`, `error`. `POST /api/cover/setup` with `{"folder": "/path/to/folder"}` checks a folder that holds `SheetSage2/`, `MERT-v2-FullSong/` and `.venv/`, and remembers it when it works. [COVER.md](COVER.md) describes the installation.
 
+### `GET /api/cover/install` and `POST /api/cover/install`
+
+`POST` starts the automatic installation of SheetSage2 and FFmpeg in the background (Windows with an NVIDIA GPU); `GET` follows it: `supported`, `installed`, `running`, `step` (`ffmpeg`, `packages`, `models`, `check`), `detail`, `error`.
+
 ## Library
 
 ### `GET /api/sessions`

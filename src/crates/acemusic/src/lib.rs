@@ -6,4 +6,5 @@ pub mod models;
 pub mod plan;
 pub mod runtime;
 pub mod settings;
+pub mod sheetsage;
 pub mod update;

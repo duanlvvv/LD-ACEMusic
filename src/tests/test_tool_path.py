@@ -41,6 +41,14 @@ class ToolPath(unittest.TestCase):
             with patch("sys.platform", platform), folders(HOMEBREW, "/usr/local/bin", "/opt/local/bin"):
                 self.assertEqual(tool_path(LAUNCHD_PATH), LAUNCHD_PATH)
 
+    def test_the_folder_of_the_automatic_setup_is_added_last_once_it_exists(self):
+        tools = os.path.join("data", "sheetsage2", "ffmpeg", "bin")
+        with patch("sys.platform", "win32"), patch.dict(os.environ, {"ACEMUSIC_TOOLS": tools}):
+            with folders(tools):
+                self.assertEqual(tool_path("system"), os.pathsep.join(["system", tools]))
+            with folders():
+                self.assertEqual(tool_path("system"), "system")
+
     def test_the_default_is_this_process_path(self):
         with patch("sys.platform", "darwin"), folders(HOMEBREW), patch.dict(os.environ, {"PATH": LAUNCHD_PATH}):
             self.assertEqual(tool_path(), os.pathsep.join([LAUNCHD_PATH, HOMEBREW]))

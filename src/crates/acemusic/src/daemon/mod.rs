@@ -1,6 +1,7 @@
 //! The service core: admission, the queue and task control.
 //! Model parameter validation and Session's computation operations stay in Python.
 mod api;
+mod cover;
 mod engine;
 mod guard;
 mod launch;
@@ -753,6 +754,11 @@ fn serve_once(options: &ArgMatches) -> Result<i32> {
     chosen
         .environment
         .push(("ACEMUSIC_LOOP_DEPTH".into(), loop_depth.to_string()));
+    // Where the automatic SheetSage2 setup puts FFmpeg; it can arrive while the service runs.
+    chosen.environment.push((
+        "ACEMUSIC_TOOLS".into(),
+        acemusic::sheetsage::tools().to_string_lossy().into(),
+    ));
     chosen.report["loop_depth"] = json!(loop_depth);
     chosen.report["loop_depth_source"] = json!(depth_source);
     chosen.report["saved"] = saved["launch"].clone();
@@ -857,6 +863,7 @@ fn serve_once(options: &ArgMatches) -> Result<i32> {
         }
     });
     eprintln!("acemusic Rust service at {}", address::url(port));
+    cover::resume();
     let result = api::serve(listener, app.clone());
     app.closing.store(true, Ordering::Release);
     let _ = scheduler.join();

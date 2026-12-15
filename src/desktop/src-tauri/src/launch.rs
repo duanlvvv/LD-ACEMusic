@@ -275,9 +275,17 @@ pub fn onboarding(running: bool) -> Value {
             .filter(|_| !mlx);
         acemusic::models::inspect(std::path::Path::new(folder), wanted)
     });
+    let extras = serde_json::json!({
+        "supported": acemusic::sheetsage::supported(&hardware),
+        "installed": acemusic::sheetsage::installed(),
+        // On at first; afterwards what was chosen.
+        "wanted": settings["onboarded"] != true
+            || settings[acemusic::sheetsage::WANTED] == true,
+    });
     serde_json::json!({
         "running": running,
         "hardware": hardware,
+        "extras": extras,
         "recommended": recommended,
         "settings": {
             "models": settings["models"],
@@ -291,9 +299,15 @@ pub fn onboarding(running: bool) -> Value {
 
 pub use acemusic::settings::checked_launch;
 
-/// Save what the setup page chose and mark setup as done.
-pub fn save_setup(models: Option<&str>, launch: &Value) -> Result<()> {
+/// Save what the setup page chose and mark setup as done. `extras` asks the service to
+/// install FFmpeg and SheetSage2 in the background once it runs.
+pub fn save_setup(models: Option<&str>, launch: &Value, extras: bool) -> Result<()> {
     let mut values = serde_json::json!({"launch": checked_launch(launch)?, "onboarded": true});
+    values[acemusic::sheetsage::WANTED] = if extras && !acemusic::sheetsage::installed() {
+        true.into()
+    } else {
+        Value::Null
+    };
     if let Some(folder) = models.filter(|text| !text.trim().is_empty()) {
         let folder = std::path::absolute(folder.trim())?;
         if !folder.is_dir() {

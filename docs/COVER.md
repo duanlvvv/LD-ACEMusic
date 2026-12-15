@@ -8,7 +8,9 @@ A cover keeps a song's melody and chords and changes everything else: style, ins
 
 The rest of this section does the same from the command line.
 
-**1. Install SheetSage2 and turn the song into a score.** [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) is downloaded and run by you; this repository does not include it. It needs access to its repository and to its [MERT-v2-FullSong](https://huggingface.co/m-a-p/MERT-v2-FullSong) encoder on Hugging Face (about 2.7 GB together), Python 3.10 or 3.11 and FFmpeg. Its weights are CC BY-NC 4.0 (non-commercial). Keep it in a folder of its own, laid out as the page expects:
+**On Windows with an NVIDIA GPU** the app installs SheetSage2 and FFmpeg itself: leave **Covers and MP4 files** on in the setup steps, press **Install automatically** in the window that asks for SheetSage2, or run `acemusic sheetsage2 --install`. About 7 GB are downloaded. The steps below are for other computers, or for a folder of your own.
+
+**1. Install SheetSage2 and turn the song into a score.** [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) is downloaded and run by you; this repository does not include it. It needs its [MERT-v2-FullSong](https://huggingface.co/m-a-p/MERT-v2-FullSong) encoder too (about 2.7 GB together; both are public on Hugging Face and need no account), Python 3.10 or 3.11 and FFmpeg 6.1. Its weights are CC BY-NC 4.0 (non-commercial). Keep it in a folder of its own, laid out as the page expects:
 
 ```sh
 mkdir sheetsage2 && cd sheetsage2
@@ -23,7 +25,7 @@ On Windows the same steps are `py -3.11 -m venv .venv`, `.venv\Scripts\pip insta
 
 The service runs SheetSage2 in that environment, one process per song (`acemusic/cover/sheetsage2_runner.py`), so its dependencies never mix with this package's. On a GPU it needs memory beside the music models: about 6 GB peak on an H100 by SheetSage2's own measurement.
 
-On NVIDIA, install PyTorch from its CUDA index as the SheetSage2 card shows. On a Mac, PyTorch from PyPI works and `--device mps` uses the GPU: on an M5 Max a 60-second song took 9 to 11 s on Metal and 23 s on the CPU, after 3 to 23 s of loading, and both gave the same score (FFmpeg 7.0 from Homebrew).
+On NVIDIA, install `torch` and `torchaudio` first with `--index-url https://download.pytorch.org/whl/cu128`; the `cu126` index on the SheetSage2 card has no kernels for RTX 50 cards. On a Mac, PyTorch from PyPI works and `--device mps` uses the GPU: on an M5 Max a 60-second song took 9 to 11 s on Metal and 23 s on the CPU, after 3 to 23 s of loading, and both gave the same score (FFmpeg 7.0 from Homebrew).
 
 Full mode, as above, writes the score layout the model was trained on: a vocal and an instrumental voice, with chord names. Transcribing a song this model made gave back its own score in 30 of 31 vocal bars. `--melody-only` leaves the chords out, which gives the accompaniment more freedom. Listen to the song while you look over the score: transcription mistakes carry into the cover.
 

@@ -1,0 +1,33 @@
+# What the automatic SheetSage2 setup installs after PyTorch (sheetsage.rs): the packages
+# of SheetSage2's own requirements.txt with everything they bring, at the versions tested
+# together on Windows with CPython 3.11.
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+decorator==5.3.2
+filelock==4.6.1
+fsspec==2026.9.0
+huggingface-hub==0.36.0
+idna==3.22
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+mido==1.3.3
+mir_eval==0.8.2
+mpmath==1.3.0
+networkx==3.6.1
+numpy==1.24.3
+packaging==26.4
+pretty_midi==0.2.10
+PyYAML==6.0.5
+regex==2026.12.10
+requests==2.34.2
+safetensors==0.5.3
+scipy==1.13.1
+setuptools==78.1.1
+six==1.17.0
+sympy==1.14.0
+tokenizers==0.20.3
+tqdm==4.70.1
+transformers==4.45.2
+typing_extensions==4.16.0
+urllib3==2.8.0

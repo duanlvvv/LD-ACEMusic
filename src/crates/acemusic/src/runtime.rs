@@ -198,7 +198,7 @@ pub fn isolate(command: &mut Command) {
 /// `--python-preference` and refuses the two together, whatever the preference's value, so a
 /// user who sets it in their shell would see every setup stop. `--managed-python` already
 /// says which interpreters to use, so the preference is dropped for this command only.
-fn managed_python(command: &mut Command) {
+pub(crate) fn managed_python(command: &mut Command) {
     command.env_remove("UV_PYTHON_PREFERENCE");
 }
 
@@ -347,7 +347,7 @@ fn at_least(version: &str, minimum: &str) -> bool {
     version.len() == 3 && version >= minimum
 }
 
-fn find_uv(root: &Path, progress: &mut impl FnMut(&str)) -> Result<PathBuf> {
+pub(crate) fn find_uv(root: &Path, progress: &mut impl FnMut(&str)) -> Result<PathBuf> {
     let name = if cfg!(windows) { "uv.exe" } else { "uv" };
     if let Some(path) = env::var_os("ACEMUSIC_UV") {
         let path = PathBuf::from(path);

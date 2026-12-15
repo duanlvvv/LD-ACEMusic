@@ -23,6 +23,14 @@ impl Client<'_> {
     }
 
     pub(super) fn sheetsage2(&self) -> Result<()> {
+        // Needs no service: the service itself runs this to install in the background.
+        if self.flag("install") {
+            let folder = acemusic::sheetsage::install(|line| self.say(line))?;
+            return self.emit(
+                &json!({"installed": true, "folder": folder}),
+                format!("SheetSage2 is installed in {}.", folder.display()),
+            );
+        }
         // A check never starts the service: that could install the Python environment.
         if self.service.reachable()?.is_none() {
             bail!(

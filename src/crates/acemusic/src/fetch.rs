@@ -81,6 +81,8 @@ pub struct Hub {
     pub source: Source,
     pub endpoint: String,
     pub repository: String,
+    /// A branch or a commit.
+    pub revision: String,
     pub token: Option<String>,
 }
 
@@ -122,7 +124,20 @@ impl Hub {
             endpoint: endpoint.trim_end_matches('/').to_string(),
             repository: variable("ACEMUSIC_MODEL_REPOSITORY")
                 .unwrap_or_else(|| source.repository().into()),
+            revision: match source {
+                Source::HuggingFace => "main".into(),
+                Source::ModelScope => "master".into(),
+            },
             token,
+        }
+    }
+
+    /// Another Hugging Face repository at one commit.
+    pub fn pinned(repository: &str, revision: &str) -> Self {
+        Hub {
+            repository: repository.into(),
+            revision: revision.into(),
+            ..Hub::new(Source::HuggingFace, None)
         }
     }
 
@@ -176,12 +191,12 @@ impl Hub {
     pub fn list(&self) -> Result<Vec<RemoteFile>> {
         let url = match self.source {
             Source::HuggingFace => format!(
-                "{}/api/models/{}/tree/main?recursive=true",
-                self.endpoint, self.repository
+                "{}/api/models/{}/tree/{}?recursive=true",
+                self.endpoint, self.repository, self.revision
             ),
             Source::ModelScope => format!(
-                "{}/api/v1/models/{}/repo/files?Revision=master&Recursive=true",
-                self.endpoint, self.repository
+                "{}/api/v1/models/{}/repo/files?Revision={}&Recursive=true",
+                self.endpoint, self.repository, self.revision
             ),
         };
         let listing: Value = self
@@ -208,15 +223,17 @@ impl Hub {
         };
         match self.source {
             Source::HuggingFace => format!(
-                "{}/{}/resolve/main/{}",
+                "{}/{}/resolve/{}/{}",
                 self.endpoint,
                 self.repository,
+                self.revision,
                 path.split('/').map(encoded).collect::<Vec<_>>().join("/")
             ),
             Source::ModelScope => format!(
-                "{}/api/v1/models/{}/repo?Revision=master&FilePath={}",
+                "{}/api/v1/models/{}/repo?Revision={}&FilePath={}",
                 self.endpoint,
                 self.repository,
+                self.revision,
                 encoded(path)
             ),
         }
@@ -1263,6 +1280,7 @@ Connection: close
             source: Source::HuggingFace,
             endpoint,
             repository: "owner/name".into(),
+            revision: "main".into(),
             token: None,
         }
     }

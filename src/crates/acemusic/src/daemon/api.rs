@@ -528,6 +528,11 @@ fn dispatch(
                 body,
             )?
         }
+        ("GET", "/api/cover/install") => super::cover::status(),
+        ("POST", "/api/cover/install") => {
+            super::cover::start()?;
+            super::cover::status()
+        }
         ("GET", "/api/cover") | ("POST", "/api/cover/setup") => {
             let saved = saved_settings();
             let folder = if method == "POST" {
@@ -538,7 +543,11 @@ fn dispatch(
             if let Some(folder) = folder {
                 let result = app.engine().call("cover_check", json!({"folder":folder}))?;
                 if result["ready"] == true {
-                    write_settings(&json!({"sheetsage2":result["folder"]}))?;
+                    // The user's own folder replaces an automatic setup that has not finished.
+                    write_settings(&json!({
+                        "sheetsage2": result["folder"],
+                        acemusic::sheetsage::WANTED: null,
+                    }))?;
                 }
                 result
             } else {
