@@ -1,5 +1,5 @@
 //! Native menu and dialog labels follow the desktop language, including before the webview
-//! opens: the language chosen on the setup page, else the operating system's.
+//! opens: the language chosen on the setup page, else Vietnamese.
 
 use std::collections::HashMap;
 use std::sync::Mutex;

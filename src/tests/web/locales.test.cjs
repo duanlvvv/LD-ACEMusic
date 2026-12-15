@@ -42,6 +42,9 @@ function web(saved, preferences) {
 test('the system preferences, saved language and text direction agree', () => {
   const ctx = web('unrecognized', ['de-DE', 'ar-EG']);
   vm.runInContext('applyStatic()', ctx);
+  assert.equal(ctx.document.documentElement.lang, 'vi');
+  assert.equal(ctx.document.documentElement.dir, 'ltr');
+  vm.runInContext('setLanguage("ar")', ctx);
   assert.equal(ctx.document.documentElement.lang, 'ar');
   assert.equal(ctx.document.documentElement.dir, 'rtl');
   vm.runInContext('setLanguage("ko"); setLanguage("constructor")', ctx);
@@ -49,7 +52,8 @@ test('the system preferences, saved language and text direction agree', () => {
   assert.equal(ctx.document.documentElement.dir, 'ltr');
   assert.equal(ctx.localStorage.getItem('language'), 'ko');
   assert.equal(vm.runInContext('language', web('pt', ['es-MX'])), 'pt-BR');
-  assert.equal(vm.runInContext('language', web(null, ['de-AT'])), 'en');
+  assert.equal(vm.runInContext('language', web(null, ['de-AT'])), 'vi');
+  assert.equal(vm.runInContext('language', web(null, ['ko-KR', 'en-US'])), 'vi');
 });
 
 test('each surface includes every label and substitution field in every language', () => {

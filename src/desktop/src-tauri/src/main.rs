@@ -343,12 +343,11 @@ fn main() {
             app.manage(launcher);
             app.manage(download::LastDownload::default());
             app.manage(Arc::new(models::Downloads::default()));
-            // The language chosen on the setup page, else the system's.
+            // The language chosen on the setup page, else Vietnamese.
             let saved = acemusic::settings::read()[menu_text::SETTING]
                 .as_str()
                 .map(str::to_owned);
-            let labels =
-                menu_text::for_languages(saved.into_iter().chain(sys_locale::get_locales()));
+            let labels = menu_text::for_languages(saved.into_iter().chain(["vi".to_owned()]));
             // The tray icon: a click shows the window, its menu (from build_menus) shows it
             // or quits.
             let mut tray = TrayIconBuilder::with_id("main")

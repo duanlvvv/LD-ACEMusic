@@ -13,11 +13,12 @@ const LANGUAGE_NAMES = {
   "vi": "Tiếng Việt"
 };
 
-// Resolve a saved choice first, then the browser's ranked language preferences.
+// Resolve a saved choice first. LD-ACEMusic then opens in Vietnamese; a page without it
+// (the project website) falls back to the browser's ranked language preferences.
 function preferredLanguage(codes, storageKey) {
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
-  const choices = [saved, ...(navigator.languages || []), navigator.language];
+  const choices = [saved, "vi", ...(navigator.languages || []), navigator.language];
   for (const choice of choices) {
     if (typeof choice !== "string") continue;
     const base = choice.toLowerCase().split("-")[0];

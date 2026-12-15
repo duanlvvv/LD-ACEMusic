@@ -58,41 +58,29 @@ label input,label textarea,label select { color:var(--text); font-size:14px }
 /* Top bar */
 /* Each item keeps one line. When a long translation does not fit, the right-hand group moves
    to a second row as a whole instead of clipping text or pushing the language menu off screen. */
-.top { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:14px 22px 4px }
+.top { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:14px 22px 4px }
 .brand { display:flex; align-items:center; gap:8px; color:inherit; text-decoration:none; white-space:nowrap; flex:none }
 .brand img { border-radius:8px; margin-right:2px }
 .brand strong { font-size:22px; font-weight:800; letter-spacing:-.02em }
-.edition { color:var(--flash); font-weight:700; font-size:15px }
-/* The hosted model: the one link in the bar that asks to be pressed. */
-.online { display:flex; align-items:center; gap:6px; height:var(--h-tool); padding:0 14px; border-radius:999px;
-  border:1px solid var(--flash); color:var(--flash); font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap }
-.online:hover { background:var(--flash); color:#1a0d00 }
-.star { display:flex; align-items:center; gap:7px; height:var(--h-tool); padding:0 13px; border-radius:999px;
-  background:var(--raised); color:var(--text); font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap }
-.star:hover { background:var(--hover) }
-.outside { display:grid; place-items:center; flex:none; width:var(--h-tool); height:var(--h-tool); border-radius:999px; color:var(--dim) }
-.outside:hover { color:var(--text); background:var(--hover) }
-/* A narrower bar keeps the brand, the hosted model and the star; the other links go first.
-   At 1200px and below the star is an icon and the model chip is its coloured lamp (its state
-   is read in the chip's menu), so every language keeps one row down to a 1000px window. */
+/* The model licence's credit: small, in the bar's top right corner. */
+.credit { position:absolute; top:2px; right:10px; font-size:10px; color:var(--dim); opacity:.7; text-decoration:none }
+.credit:hover { opacity:1; text-decoration:underline }
+/* At 1200px and below the model chip is its coloured lamp (its state is read in the chip's
+   menu), so every language keeps one row down to a 1000px window. */
 @media (max-width:1200px) {
-  .outside,.star span { display:none }
   #model-state { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .top .model summary { gap:0 }
 }
-@media (max-width:1000px) { .online span[aria-hidden] { display:none } }
-@media (max-width:700px) { .brand img,.online { display:none } }
-/* A request to star the repository or to try the hosted model: a card above the player bar. */
-#nudge, #app-update { position:fixed; right:18px; bottom:96px; z-index:60; width:min(360px,calc(100vw - 36px)); padding:16px 18px;
+@media (max-width:700px) { .brand img { display:none } }
+/* A new release of the app: a card below the top bar. */
+#app-update { position:fixed; right:18px; bottom:96px; z-index:60; width:min(360px,calc(100vw - 36px)); padding:16px 18px;
   border:1px solid var(--line); border-radius:var(--r-card); background:var(--raised); box-shadow:0 18px 40px rgb(0 0 0 / .55) }
-#nudge p, #app-update p { margin:0 0 12px; font-size:14px }
+#app-update p { margin:0 0 12px; font-size:14px }
 #app-update { top:72px; bottom:auto }
 #app-update-go { display:inline-flex; align-items:center; height:var(--h-tool); padding:0 16px; border-radius:999px;
   font-size:13px; text-decoration:none; margin-right:auto }
 .update-check { display:flex; align-items:center; gap:10px; margin:6px 0 0 }
 .nudge-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px }
-#nudge-go { display:inline-flex; align-items:center; height:var(--h-tool); padding:0 16px; border-radius:999px;
-  font-size:13px; text-decoration:none; margin-right:auto }
 .model { position:relative; flex:none }
 .model summary { display:flex; align-items:center; gap:9px; height:var(--h-tool); cursor:pointer; padding:0 14px; border-radius:999px; background:var(--surface); font-size:13px; white-space:nowrap }
 .model summary::-webkit-details-marker { display:none }
@@ -146,8 +134,9 @@ summary::-webkit-details-marker { display:none }
 /* Panels */
 .shell { display:grid; grid-template-columns:minmax(340px,1.25fr) minmax(300px,1.1fr) minmax(320px,.95fr); gap:12px; padding:10px 12px; min-height:0 }
 .shell > section { min-width:0; min-height:0; overflow:auto; padding:24px; background:var(--surface); border-radius:var(--r-panel); scrollbar-width:thin; scrollbar-color:var(--line) transparent }
-.history { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:14px }
-.history .section-head { margin-bottom:0 }
+.history { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto; gap:14px }
+/* Longer translations wrap instead of widening the panel past its column. */
+.history .section-head { margin-bottom:0; flex-wrap:wrap }
 /* The song alone, across the window. */
 .song-full .shell { grid-template-columns:minmax(0,1fr) }
 .song-full .compose,.song-full .history { display:none }
@@ -315,7 +304,7 @@ button svg { pointer-events:none }
 /* History */
 .history .section-head select { width:auto; max-width:46%; height:var(--h-tool); font-size:13px }
 .library-tools { display:grid; gap:10px }
-.library-filters { display:flex; align-items:center; gap:8px }
+.library-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
 .library-filters select { height:var(--h-tool); font-size:13px }
 #playlist-filter { flex:1; min-width:0 }
 #sort { width:auto }
@@ -399,8 +388,9 @@ button svg { pointer-events:none }
   .top,.shell,.playbar { width:100%; max-width:2200px; margin-left:auto; margin-right:auto }
 }
 /* Narrower than three comfortable panels: the page scrolls. Create and the song share the
-   first row, the library takes the full width under them, the play bar stays at the bottom. */
-@media (max-width:1280px) {
+   first row, the library takes the full width under them, the play bar stays at the bottom.
+   The default 1280px desktop window keeps three panels, so Create stays above the play bar. */
+@media (max-width:1279.98px) {
   body { height:auto; min-height:100dvh; display:block }
   .shell { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start }
   .shell > section { overflow:visible }
