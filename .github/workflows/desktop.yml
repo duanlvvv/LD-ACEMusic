@@ -122,6 +122,7 @@ jobs:
           # Include file names, modes and contents, even for deleted or renamed embedded files.
           input_hash=$(git ls-tree -r HEAD -- Cargo.toml Cargo.lock .cargo .gitattributes rust-toolchain rust-toolchain.toml \
             src/crates/acemusic acemusic pyproject.toml uv.lock skills/acemusic/references/cli.md \
+            src/web src/desktop/launcher/locale.js docs/INSTALL.md \
             .github/workflows/desktop.yml | git hash-object --stdin)
           compiler=$(rustc -vV | git hash-object --stdin)
           echo "key=cli-v1-$TARGET-$PROFILE-$ImageVersion-$compiler-$input_hash" >> "$GITHUB_OUTPUT"

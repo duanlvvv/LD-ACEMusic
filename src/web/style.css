@@ -134,8 +134,9 @@ summary::-webkit-details-marker { display:none }
 /* Panels */
 .shell { display:grid; grid-template-columns:minmax(340px,1.25fr) minmax(300px,1.1fr) minmax(320px,.95fr); gap:12px; padding:10px 12px; min-height:0 }
 .shell > section { min-width:0; min-height:0; overflow:auto; padding:24px; background:var(--surface); border-radius:var(--r-panel); scrollbar-width:thin; scrollbar-color:var(--line) transparent }
-.history { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:14px }
-.history .section-head { margin-bottom:0 }
+.history { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto; gap:14px }
+/* Longer translations wrap instead of widening the panel past its column. */
+.history .section-head { margin-bottom:0; flex-wrap:wrap }
 /* The song alone, across the window. */
 .song-full .shell { grid-template-columns:minmax(0,1fr) }
 .song-full .compose,.song-full .history { display:none }
@@ -303,7 +304,7 @@ button svg { pointer-events:none }
 /* History */
 .history .section-head select { width:auto; max-width:46%; height:var(--h-tool); font-size:13px }
 .library-tools { display:grid; gap:10px }
-.library-filters { display:flex; align-items:center; gap:8px }
+.library-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
 .library-filters select { height:var(--h-tool); font-size:13px }
 #playlist-filter { flex:1; min-width:0 }
 #sort { width:auto }

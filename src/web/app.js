@@ -38,6 +38,8 @@ const metadataCells = new Map(["bpm","keyscale","timesignature","duration","lang
   return [key,dd];
 }));
 let currentState="idle", lastInfo, audioView=["paused",0,0];
+// The service reports a stop as "pausing" until it settles; the page names it from the button pressed.
+let stopping=false;
 
 // Server-side stages on one time axis (seconds since the request started).
 let timeline = [], firstAudio, windowDecoded = false;
@@ -667,8 +669,9 @@ $("reuse-inputs").onclick=()=>{
 
 function changeState(state) {
   currentState=state;
+  if(state!=="pausing") stopping=false;
   $("status").dataset.state=state;
-  $("status").textContent=statusText(state);
+  $("status").textContent=stopping?t("status.stopping"):statusText(state);
   const busy=["queued","running","pausing"].includes(state);
   showGenerate();
   $("delete-song").disabled=!active||busy;
@@ -922,6 +925,7 @@ async function control(action, payload={}) {
       // and continue from the last fully consumed event, including the stop.
       changeState(response.status);
       watch(active,++epoch,active.cursor,true);
+      if(action==="resume") loadHistory();   // the library row still says paused
     }
   } catch(e) {
     if(token===epoch) error(e.message);
@@ -972,8 +976,8 @@ for(const step of document.querySelectorAll(".count .step")) step.onclick=()=>{
   const field=$("form").elements.batch;
   field.value=Math.min(+field.max,Math.max(+field.min,(+field.value||1)+ +step.dataset.step));
 };
-$("pause").onclick=()=>control(active?.status==="paused"?"resume":"pause");
-$("stop").onclick=()=>control("stop");
+$("pause").onclick=()=>{ stopping=false; control(active?.status==="paused"?"resume":"pause"); };
+$("stop").onclick=()=>{ stopping=true; control("stop"); };
 // Keep the live stream playing until the listener starts, seeks or replays the finished song.
 async function withReplayMix(action) {
   const version = active, token = epoch;
