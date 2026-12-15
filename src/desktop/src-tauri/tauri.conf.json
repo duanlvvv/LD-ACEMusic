@@ -33,7 +33,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ5Q0Y3NzdDNjYzM0IyMTEKUldRUnNqTm1mSGZQU2NKR1BTblNsZFFhSm5PUGFzbURrSWppUEFUV0VHRFozMzFlVElKeUN0Sk8K",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBCRjZDRUIzOTYxNzM0NzQKUldSME5CZVdzODcyQytwdEQ0VEYxdk0wQkVyS1V5OGNJRWdrVEhjelAyaXowWk0rNXRSci9NcVYK",
       "endpoints": ["https://github.com/duanlvvv/LD-ACEMusic/releases/latest/download/latest.json"],
       "windows": { "installMode": "passive" }
     }
