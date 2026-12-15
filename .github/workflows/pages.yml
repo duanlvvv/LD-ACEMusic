@@ -3,13 +3,9 @@ name: Project page
 # Publishes docs/site (the speed and quality comparison page) to GitHub Pages.
 # The page is one static HTML file with its data embedded; nothing is built here.
 
+# LD-ACEMusic does not publish this page; it runs only when started by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'docs/site/**'
-      - '.github/workflows/pages.yml'
 
 permissions:
   contents: read

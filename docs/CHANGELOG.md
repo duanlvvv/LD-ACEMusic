@@ -6,6 +6,11 @@ Notable changes to ACE Music V1 Flash. Versions follow [Semantic Versioning](htt
 
 <a id="unreleased"></a>
 
+## 0.1.3
+
+- LD-ACEMusic: the page and the desktop app open in Vietnamese until another language is chosen. The links to the original project (online version, GitHub star, Discord, Hugging Face) and its star and online prompts are removed; a small credit to the ACE Music model stays in the top bar's corner.
+- Releases include the command-line program, its checksum and the install scripts, and latest.json when the updater key is set.
+
 ## 0.1.2
 
 - Settings shows the active backend, hardware and memory limits. You can adjust the audio budget and vLLM cache, and see when launch arguments override saved limits. Editing the form preserves manual drafter and audio compilation choices.
