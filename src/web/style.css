@@ -387,8 +387,9 @@ button svg { pointer-events:none }
   .top,.shell,.playbar { width:100%; max-width:2200px; margin-left:auto; margin-right:auto }
 }
 /* Narrower than three comfortable panels: the page scrolls. Create and the song share the
-   first row, the library takes the full width under them, the play bar stays at the bottom. */
-@media (max-width:1280px) {
+   first row, the library takes the full width under them, the play bar stays at the bottom.
+   The default 1280px desktop window keeps three panels, so Create stays above the play bar. */
+@media (max-width:1279.98px) {
   body { height:auto; min-height:100dvh; display:block }
   .shell { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start }
   .shell > section { overflow:visible }
