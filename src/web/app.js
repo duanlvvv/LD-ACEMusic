@@ -170,7 +170,6 @@ function showAudio(state, position, frontier) {
   $("retake").disabled=!modelReady||!isReady;
   buffering("audio",state);
   if (state==="playing") mark("audio_first_render");
-  if (state==="playing" && active) hearing(active.id);
 }
 
 function showScore(state, position, frontier) {
@@ -308,62 +307,6 @@ const THUMB='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
 function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
 function store(key, value) { try { localStorage.setItem(key,value); } catch { /* storage may be unavailable */ } }
 
-// Two requests the page makes of its listener: star the repository, and try the hosted model.
-// Each is shown at most NUDGE_LIMIT times, at most once a day, and never again once its link
-// was pressed or "don't ask again" was chosen. A song counts as heard after NUDGE_HEARD seconds
-// of playing; the 1st, 5th and 20th song heard ask for a star. Liking a song asks too, and
-// disliking one points to the hosted model. The counts are kept in this browser.
-const NUDGE_LINKS={star:"https://github.com/duanlvvv/LD-ACEMusic",online:"https://acemusic.ai/"};
-const NUDGE_LIMIT=3, NUDGE_SONGS=[1,5,20], NUDGE_GAP=24*3600*1000, NUDGE_SECONDS=15, NUDGE_HEARD=30;
-let nudgeTimer=0, nudgeKind="";
-// Playing time of the song on the player, and the songs already counted on this page.
-const listening={id:"",seconds:0,at:0}, heardHere=new Set();
-function nudgeState() {
-  try { return {songs:0,star:{shown:0},online:{shown:0},...JSON.parse(stored("nudges")||"{}")}; }
-  catch { return {songs:0,star:{shown:0},online:{shown:0}}; }
-}
-function hideNudge() { clearTimeout(nudgeTimer); $("nudge").hidden=true; }
-function nudge(kind, reason) {
-  const state=nudgeState(), mine=state[kind];
-  if (mine.done || mine.shown>=NUDGE_LIMIT || Date.now()-(mine.last||0)<NUDGE_GAP || !$("nudge").hidden) return;
-  mine.shown+=1; mine.last=Date.now();
-  store("nudges",JSON.stringify(state));
-  nudgeKind=kind;
-  $("nudge-text").textContent=t(`nudge.${kind}.${reason}`);
-  $("nudge-go").textContent=t(`nudge.${kind}.go`);
-  $("nudge-go").href=NUDGE_LINKS[kind];
-  $("nudge").hidden=false;
-  clearTimeout(nudgeTimer);
-  nudgeTimer=setTimeout(hideNudge,NUDGE_SECONDS*1000);
-}
-function settleNudge() {
-  const state=nudgeState();
-  state[nudgeKind].done=true;
-  store("nudges",JSON.stringify(state));
-  hideNudge();
-}
-// Called while a song plays: adds the time since the last call, and counts the song once.
-function hearing(id) {
-  const now=performance.now();
-  if (listening.id!==id) { listening.id=id; listening.seconds=0; listening.at=now; }
-  // A long gap is a pause or a hidden page, not listening.
-  listening.seconds+=Math.min(1,(now-listening.at)/1000);
-  listening.at=now;
-  if (listening.seconds>=NUDGE_HEARD && !heardHere.has(id)) { heardHere.add(id); songHeard(); }
-}
-function songHeard() {
-  const state=nudgeState();
-  state.songs+=1;
-  store("nudges",JSON.stringify(state));
-  if (state.songs>=NUDGE_SONGS[Math.min(state.star.shown,NUDGE_SONGS.length-1)]) nudge("star","song");
-}
-$("nudge-go").onclick=settleNudge;        // the link opens in its own tab
-$("nudge-never").onclick=settleNudge;
-$("nudge-later").onclick=hideNudge;
-// Saving a song to a file is a good moment as well.
-$("download").addEventListener("click",()=>nudge("star","song"));
-// The header's own star link counts as the request answered.
-document.querySelector(".top .star").onclick=()=>{ nudgeKind="star"; settleNudge(); };
 let collections={workspaces:[],playlists:[]};
 let workspace=stored("workspace")||"default", playlist="", sort=stored("sort")||"newest";
 const workspaceName=(item)=>item.name||t("library.default_workspace");
@@ -489,9 +432,7 @@ async function updateSong(id, changes) {
   loadHistory();
 }
 // Pressing the rating a song already has clears it.
-const rate=(id,current,value)=>updateSong(id,{rating:current===value?0:value}).then(()=>{
-  if(current!==value) nudge(value>0?"star":"online",value>0?"like":"dislike");
-}).catch((e)=>error(e.message));
+const rate=(id,current,value)=>updateSong(id,{rating:current===value?0:value}).catch((e)=>error(e.message));
 for(const [name,value] of [["like",1],["dislike",-1]]) {
   for(const place of ["song","bar"]) {
     $(`${place}-${name}`).innerHTML=THUMB;
